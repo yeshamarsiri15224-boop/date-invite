@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Date Invite 💌</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Segoe UI, sans-serif;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  padding:20px;
+}
+
+.card{
+  background:white;
+  padding:40px 30px;
+  border-radius:20px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.2);
+  text-align:center;
+  max-width:420px;
+  width:100%;
+  transition:0.3s ease;
+}
+
+h1{
+  color:#ff4d6d;
+  margin-bottom:15px;
+}
+
+p{
+  color:#555;
+  margin-bottom:15px;
+}
+
+button{
+  border:none;
+  padding:12px 18px;
+  margin:8px;
+  border-radius:30px;
+  cursor:pointer;
+  font-size:14px;
+  transition:0.3s ease;
+  background:#ffe5ec;
+}
+
+button:hover{
+  background:#ffc2d1;
+  transform:scale(1.05);
+}
+
+#result{
+  margin-top:20px;
+  font-weight:bold;
+  color:#ff4d6d;
+  display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1 id="greeting">Hey 😊</h1>
+<p id="question">Are you free tomorrow evening?</p>
+<p id="time"></p>
+
+<div id="options"></div>
+<div id="result"></div>
+
+</div>
+
+<script>
+
+// Dynamic Tomorrow 2:00 PM
+const tomorrow = new Date();
+tomorrow.setDate(tomorrow.getDate() + 1);
+tomorrow.setHours(18,0,0);
+
+const time = tomorrow.toLocaleTimeString([], {hour:'numeric',minute:'2-digit',hour12:true});
+const date = tomorrow.toLocaleDateString([], {weekday:'long',month:'short',day:'numeric'});
+
+document.getElementById("time").innerText =
+`Let’s meet at ${time} on ${date} ❤️`;
+
+// Dynamic name from URL
+const params = new URLSearchParams(window.location.search);
+const name = params.get("name");
+
+if(name){
+  document.getElementById("greeting").innerText = `Hey ${name} 😊`;
+}
+
+const plans = {
+  "Coffee ☕":["QUBE CAFE","NBC","Dyu Art Cafe, Secret Spot Cafe"],
+  "Lunch 🍴":["Cafe Amudham Basavanagudi"," Baisakhi","Vidyarthi Bhavan" "Maha Lakshmi Tiffin Room"],
+};
+
+const optionsDiv = document.getElementById("options");
+
+function showPlans(){
+  optionsDiv.innerHTML="";
+  for(let plan in plans){
+    const btn=document.createElement("button");
+    btn.innerText=plan;
+    btn.onclick=()=>showPlaces(plan);
+    optionsDiv.appendChild(btn);
+  }
+}
+
+function showPlaces(plan){
+  document.getElementById("question").innerText=
+  `Nice choice 😍 Now pick a place for ${plan}`;
+
+  optionsDiv.innerHTML="";
+
+  plans[plan].forEach(place=>{
+    const btn=document.createElement("button");
+    btn.innerText=place;
+    btn.onclick=()=>confirm(plan,place);
+    optionsDiv.appendChild(btn);
+  });
+}
+
+function confirm(plan,place){
+  optionsDiv.innerHTML="";
+  const result=document.getElementById("result");
+  result.style.display="block";
+  result.innerText=
+  `Perfect ❤️ ${plan} at ${place}. It's a date 💖`;
+}
+
+showPlans();
+
+</script>
+
+</body>
+</html>
